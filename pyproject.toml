@@ -1,0 +1,92 @@
+[project]
+name = "python-openstackmcp-client"
+dynamic = ["version"]
+description = "A OpenStack MCP client for interacting with OpenStack MCP servers"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "fastmcp>=2.11.3",       # MCP Client
+    "anthropic>=0.40.0",     # Claude API
+]
+
+[project.scripts]
+python-openstackmcp-client = "openstack_mcp_client:main"
+
+[dependency-groups]
+dev = [
+    "ruff>=0.12.5",
+    "pre-commit>=4.2.0",
+    "setuptools-scm>=9.2.0",
+]
+test = [
+    "pytest>=8.4.1",
+    "pytest-asyncio>=0.21.0",
+]
+
+[build-system]
+requires = ["setuptools>=61.0", "setuptools-scm"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools_scm]
+write_to = "src/openstack_mcp_client/_version.py"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = [
+    "tests",
+]
+pythonpath = [
+    "src",
+]
+asyncio_mode = "auto"
+python_files = [
+    "test_*.py",
+    "*_test.py",
+]
+python_classes = [
+    "Test*",
+]
+python_functions = [
+    "test_*",
+]
+
+[tool.ruff]
+line-length = 79
+exclude = [
+    "docs",
+    "_version.py",
+]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+line-ending = "auto"
+docstring-code-format = true
+
+[tool.ruff.lint]
+select = [
+    "C",
+    "E",
+    "F",
+    "S",
+    "U",
+    "I",
+]
+ignore = [
+    "C901",
+    "E501",
+]
+
+[tool.ruff.lint.isort]
+lines-after-imports = 2
+lines-between-types = 1
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = [
+    "S101",
+]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
