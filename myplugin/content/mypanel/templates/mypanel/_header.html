@@ -1,0 +1,12 @@
+<!-- Header section에 추가될 커스텀 요소 -->
+<span id="chat-toggle" class="chat-toggle-btn" style="cursor: pointer; color: #337ab7; user-select: none;" onclick="console.log('Inline click triggered'); window.toggleChat && window.toggleChat();">💬 AI Assistant</span>
+<script>
+window.toggleChat = function() {
+  console.log('toggleChat function called');
+  if (window.jQuery && window.jQuery('#chat-widget').length > 0) {
+    window.jQuery('#chat-widget').toggle();
+  } else {
+    console.log('Chat widget not ready yet');
+  }
+};
+</script>
